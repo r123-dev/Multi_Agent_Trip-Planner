@@ -2,3 +2,15 @@ langchain
 langchain_groq
 langgraph
 streamlit
+alembic
+fastapi
+langchain-mcp-adapters
+langgraph-checkpoint-sqlite
+mcp-tavily
+sqlalchemy
+aiosqlite
+fastmcp
+geopy
+playwright
+playwright-stealth
+setuptools
