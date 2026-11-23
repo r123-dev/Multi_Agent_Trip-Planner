@@ -34,6 +34,17 @@ async def extract_agent_messages(messages):
     
     return list(reversed(history))
 
+
+async def attractions_expert(state:AgentState):
+    chains = await get_agent_chains()
+    messages = state.get("messages", [])
+    attractions_chain = chains["attractions_expert"]
+    task = state.get("task")
+    filtered_messages = await extract_agent_messages(messages)
+    response = await attractions_chain.ainvoke({"agent_messages": filtered_messages, "task": task, "destination": state.get("destination") or "not provided"})
+    response.name = "attractions_expert"
+    return {"messages" : [response]}
+
 async def supervisor(state:AgentState):
      chains=await get_agent_chains()
      supervisor_chain=chains["supervisor"]
