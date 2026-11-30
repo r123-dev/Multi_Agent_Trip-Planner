@@ -127,7 +127,7 @@ async def get_all_tool_nodes():
     global agent_tools_cache
 
     if not agent_tools_cache:
-        agent_tools_cache=await get_agent_chains()
+        agent_tools_cache=await get_agent_tools()
 
 
     return {

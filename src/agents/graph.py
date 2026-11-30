@@ -61,7 +61,7 @@ async def build_graph() -> StateGraph:
         ("budget_expert", "budget_tools_node"),
         ("weather_expert", "weather_tools_node"),
         ("attractions_expert", "attractions_tools_node"),
-        ("accommodation_expert", "accommodation_tools_node"),
+        ("accomodation_expert", "accommodation_tools_node"),
         ("transportation_expert", "transportation_tools_node"),
     ]
 

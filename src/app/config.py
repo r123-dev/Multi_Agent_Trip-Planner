@@ -1,15 +1,15 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
-# Point directly to your mcp_server folder on your machine
-MCP_ROOT = Path(r"C:\Users\ROHIT\Desktop\mcp_server")
+
+MCP_ROOT = Path(__file__).resolve().parents[2] / "mcp_server"
 MCP_DIR = MCP_ROOT / "src" / "mcp_server"
 
 
-MCP_PYTHON = MCP_ROOT / ".venv" / "Scripts" / "python.exe"
+MCP_PYTHON = Path.cwd() / ".venv" / "Scripts" / "python.exe"
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
-SECRETS_FILE = BASE_DIR / "secrets.env"
+SECRETS_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 

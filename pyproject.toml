@@ -7,14 +7,35 @@ authors = [
     { name = "r123-dev", email = "rohanmourya879@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-dotenv>=1.0",
+    "langgraph>=0.2",
+    "websockets>=12",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain-core>=0.3",
+    "langchain-groq>=0.2",
+    "langchain-mcp-adapters>=0.1",
+    "groq>=0.11",
+    "typing-extensions>=4.11",
+    "requests>=2.31",
+    "streamlit>=1.36",
+    "mcp<2",
+]
 
 [project.scripts]
-multi-agent-trip-planner = "multi_agent_trip_planner:main"
+multi-agent-trip-planner = "app.main:main"
 
 [build-system]
-requires = ["uv_build>=0.13.4,<0.14.0"]
-build-backend = "uv_build"
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["app", "agents"]
 
 [tool.uv.workspace]
 members = [

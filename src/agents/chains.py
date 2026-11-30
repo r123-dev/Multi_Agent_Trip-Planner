@@ -1,6 +1,6 @@
 
 from langchain_groq import ChatGroq
-from ..app.config import settings
+from app.config import settings
 from .server import get_agent_tools
 from .prompts import supervisor_prompt, budget_expert_prompt, accommodation_expert_prompt, attractions_expert_prompt, weather_expert_prompt, transportation_expert_prompt
 from .state import SupervisorResponse

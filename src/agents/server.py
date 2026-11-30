@@ -1,6 +1,6 @@
 from typing import Any, List, Dict
 from langchain_mcp_adapters.client import MultiServerMCPClient
-from ..app.config import settings
+from app.config import settings
 
 
 def get_mcp_server_config() -> dict[str, Any]:
