@@ -5,7 +5,7 @@ MCP_ROOT = Path(__file__).resolve().parents[2] / "mcp_server"
 MCP_DIR = MCP_ROOT / "src" / "mcp_server"
 
 
-MCP_PYTHON = Path.cwd() / ".venv" / "Scripts" / "python.exe"
+MCP_PYTHON = MCP_ROOT.parent / ".venv" / "Scripts" / "python.exe"
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent

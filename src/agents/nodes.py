@@ -82,7 +82,7 @@ async def supervisor(state:AgentState):
 
 
 async def budget_expert(state:AgentState):
-    chains=await get_agent_chains
+    chains=await get_agent_chains()
     messages=state.get("messages",[])
     filtered_messages=await extract_agent_messages(messages)
     budget_chain=chains["budget_expert"]
@@ -92,18 +92,18 @@ async def budget_expert(state:AgentState):
     return {"messages":[response]}
 
 async def weather_expert(state:AgentState):
-    chains=await get_agent_chains
+    chains=await get_agent_chains()
     messages=state.get("messages",[])
-    attractions_chain=chains["attractions_expert"]
+    weather_chain=chains["weather_expert"]
     task=state.get("task")
     filtered_messages=await extract_agent_messages(messages)
-    response=await attractions_chain.ainvoke({"agent_messages":filtered_messages,"task":task,"destination":state.get("destination") or "not provided"})
-    response.name="attractions_expert"
+    response=await weather_chain.ainvoke({"agent_messages":filtered_messages,"task":task,"destination":state.get("destination") or "not provided"})
+    response.name="weather_expert"
     return {"messages": [response]}
 
 
 async def accomodation_expert(state:AgentState):
-    chains=await get_agent_chains
+    chains=await get_agent_chains()
     messages=state.get("messages",[])
     accomodation_chain=chains["accomodation_expert"]
     task=state.get("task")

@@ -5,7 +5,7 @@ from datetime import datetime,timedelta,timezone
 import requests
 import streamlit as st
 
-API_BASE_URL = os.getenv("TRAVEL_API_URL", "http://127.0.0.1:8000/tp").rstrip("/")
+API_BASE_URL = os.getenv("TRAVEL_API_URL", "http://127.0.0.1:8001/tp").rstrip("/")
 CHAT_TIMEOUT = 600   
 QUICK_TIMEOUT = 20   
 MAX_TITLE_LEN = 45
